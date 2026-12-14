@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PLAYLOOP — Mini-Game Arcade</title>
+  <meta name="description" content="PLAYLOOP is a free, lightweight browser arcade with 10 quick, replayable mini-games. No accounts, no downloads.">
+  <meta name="theme-color" content="#0a0c18">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#/home" class="logo" aria-label="PLAYLOOP home">
+        <img src="assets/images/logo.svg" alt="" width="34" height="34">
+        <span class="logo-text">PLAY<span>LOOP</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#/home" data-route="home"><span class="nav-ico" aria-hidden="true">🏠</span><span>Home</span></a>
+        <a href="#/games" data-route="games"><span class="nav-ico" aria-hidden="true">🎮</span><span>All Games</span></a>
+        <a href="#/leaderboard" data-route="leaderboard"><span class="nav-ico" aria-hidden="true">🏆</span><span>Leaderboard</span></a>
+        <a href="#/achievements" data-route="achievements"><span class="nav-ico" aria-hidden="true">🎖️</span><span>Achievements</span></a>
+        <a href="#/profile" data-route="profile"><span class="nav-ico" aria-hidden="true">👤</span><span>My Profile</span></a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="icon-btn sound-toggle" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+        <a href="#/profile" class="player-chip" id="player-chip" aria-label="My profile"></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <section id="view-home" class="view" hidden aria-label="Home"></section>
+    <section id="view-games" class="view" hidden aria-label="All games"></section>
+    <section id="view-leaderboard" class="view" hidden aria-label="Leaderboard"></section>
+    <section id="view-achievements" class="view" hidden aria-label="Achievements"></section>
+    <section id="view-profile" class="view" hidden aria-label="My profile"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#/home" class="logo logo-sm"><img src="assets/images/logo.svg" alt="" width="24" height="24"><span class="logo-text">PLAY<span>LOOP</span></span></a>
+        <p class="muted">Quick games. Endless loops. Built with plain HTML, CSS &amp; JavaScript.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#/games">All Games</a>
+        <a href="#/leaderboard">Local Records</a>
+        <a href="#/achievements">Achievements</a>
+        <a href="#/profile">Profile &amp; Settings</a>
+      </nav>
+      <p class="muted small footer-note">All progress is saved only in this browser. No accounts, no tracking, no servers.</p>
+    </div>
+  </footer>
+
+  <!-- Game player (full-screen) -->
+  <section id="game-view" class="game-view" hidden aria-label="Game">
+    <header class="game-bar">
+      <button type="button" class="gbtn" id="gv-exit" aria-label="Exit game"><span aria-hidden="true">←</span><span class="gbtn-label">Exit</span></button>
+      <div class="gv-title"><span id="gv-emoji" aria-hidden="true"></span><h2 id="gv-name"></h2></div>
+      <div class="gv-hud" id="gv-hud" aria-live="off"></div>
+      <div class="gv-actions">
+        <button type="button" class="gbtn" id="gv-pause" aria-label="Pause" title="Pause (P / Esc)">⏸</button>
+        <button type="button" class="gbtn" id="gv-restart" aria-label="Restart" title="Restart">↻</button>
+        <button type="button" class="gbtn sound-toggle" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+      </div>
+    </header>
+    <div class="gv-main">
+      <div id="gv-stage" class="gv-stage"></div>
+      <div id="gv-overlay" class="gv-overlay" hidden></div>
+    </div>
+  </section>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <noscript><p class="noscript">PLAYLOOP needs JavaScript enabled to run the games.</p></noscript>
+
+  <!-- Core -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/game-shell.js"></script>
+  <!-- Games (definitions only; nothing runs until a game is opened) -->
+  <script src="js/games/snake.js"></script>
+  <script src="js/games/whack-a-mole.js"></script>
+  <script src="js/games/number-merge.js"></script>
+  <script src="js/games/memory-match.js"></script>
+  <script src="js/games/brick-breaker.js"></script>
+  <script src="js/games/reaction.js"></script>
+  <script src="js/games/simon-says.js"></script>
+  <script src="js/games/number-rush.js"></script>
+  <script src="js/games/sky-dodge.js"></script>
+  <script src="js/games/tic-tac-toe.js"></script>
+  <!-- App -->
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
